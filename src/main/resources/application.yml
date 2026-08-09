@@ -1,0 +1,24 @@
+spring:
+  application.name: promocoes-marins
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/promocoes_marins}
+    username: ${DATABASE_USERNAME:promocoes_marins}
+    password: ${DATABASE_PASSWORD:${POSTGRES_PASSWORD:promocoes_marins}}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  flyway.enabled: true
+management.endpoints.web.exposure.include: health,info
+
+promocoes-marins:
+  mock-provider.enabled: ${MOCK_PROVIDER_ENABLED:true}
+  scheduler.enabled: ${SCHEDULER_ENABLED:false}
+  scheduler.fixed-delay: ${SCHEDULER_FIXED_DELAY:PT15M}
+  publication.minimum-interval: ${PUBLICATION_MINIMUM_INTERVAL:PT10M}
+  publication.maximum-per-hour: ${PUBLICATION_MAXIMUM_PER_HOUR:5}
+  whatsapp:
+    enabled: ${WHATSAPP_ENABLED:false}
+    base-url: ${WHATSAPP_BASE_URL:http://localhost:3000}
+    api-key: ${WHATSAPP_API_KEY:}
+    group-id: ${WHATSAPP_GROUP_ID:}
+    timeout: ${WHATSAPP_TIMEOUT:PT10S}
